@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!-- 学术机会雷达 每日 digest 调度：夜间错峰 03:47（每日一次，礼貌抓取纪律）。
+         Mac 睡眠错过时点时 launchd 会在下次唤醒后补跑一次。
+         项目已从 ~/Desktop/学术机会雷达 迁到 ~/academic-radar（桌面被 macOS 保护，
+         后台服务进不去）。
+         LLM 判定通道：走会员 claude CLI（$0），故【不注入】ANTHROPIC_API_KEY——
+         一旦注入，radar/judge.py 的 backend() 会切到付费 Anthropic API。
+         PATH 必含 /opt/homebrew/bin，claude CLI 在此（否则 launchd 默认 PATH 找不到）。
+         已记录决策：boss-prefers-membership-cli-llm（0007 走会员 CLI 省钱）。 -->
+    <key>Label</key>
+    <string>com.zhefu.academic-radar</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/Users/kelsey/academic-radar/.venv/bin/python</string>
+        <string>/Users/kelsey/academic-radar/radar.py</string>
+        <string>run</string>
+    </array>
+    <key>WorkingDirectory</key>
+    <string>/Users/kelsey/academic-radar</string>
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Hour</key>
+        <integer>3</integer>
+        <key>Minute</key>
+        <integer>47</integer>
+    </dict>
+    <key>StandardOutPath</key>
+    <string>/Users/kelsey/academic-radar/logs/launchd.out.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/kelsey/academic-radar/logs/launchd.err.log</string>
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PATH</key>
+        <string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+    </dict>
+</dict>
+</plist>
